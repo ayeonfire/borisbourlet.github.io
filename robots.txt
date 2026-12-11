@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bourletboris.pages-perso.free.fr/sitemap.xml
