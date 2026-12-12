@@ -1,7 +1,7 @@
 # Notes de design – site de Boris Bourlet (siteBB)
 
 À donner à Claude au début de chaque nouvelle conversation, avec l'archive du site.
-Dernière mise à jour : 12 décembre 2026, site en **v4.20** (lot 10).
+Dernière mise à jour : 12 décembre 2026, site en **v4.21** (lot 11, nouvelle palette).
 
 > Ce fichier n'est pas dans l'archive du site (pour ne pas être publié par FTP). Garde-le à côté.
 
@@ -18,6 +18,7 @@ Audience, objectif précis et ton : **à compléter par toi** (je ne les ai pas 
 | Étiquettes au-dessus des titres (`.kick`, `.eyebrow`) | **Conservées** : la puce cuivre fait partie de l'identité |
 | Numéros 01 à 04 des piliers | **Conservés** : ils représentent les étapes de production |
 | Halos lumineux | **Aimés**. Gardés, mais la lumière tombe vers le bas (décalage + flou doux), jamais un halo centré ; la pulsation anime un anneau (opacité/échelle), pas une ombre |
+| Séparateur de milliers | Espace insécable (`&nbsp;`) dans le texte ; « 20 000 » commandes par an (choix de Boris, v4.21) |
 | Bandeau « AGEM en chiffres » | Gardé. Idée d'amélioration restée ouverte : y mêler une phrase de contexte |
 | Indice de défilement du menu mobile | Fondu à gauche et à droite + page courante ramenée à l'écran + une invitation par session |
 | CSS mort | Retiré en v4.12 (`.hero`, `.banner`, `.feature`, `.about`, etc.) |
@@ -29,20 +30,25 @@ Audience, objectif précis et ton : **à compléter par toi** (je ne les ai pas 
 | Pulsation de la dernière puce (frise) | 71 battements par minute (0,845 s), **continue** (choix de Boris en v4.14, dérogation assumée à la règle WCAG 2.2.2 du lot 7 ; prefers-reduced-motion la coupe) |
 | Frise de l’accueil | 5 étapes : l’étape ENP-FBT est scindée en 2003–2005 (BMA) et 2005–2007 (DMA). Sur parcours.html, une seule carte ENP-FBT avec deux lignes datées |
 
-## 3. Palette et rôles
+## 3. Palette et rôles (v4.21 : 60 % crème, 30 % bleu nuit, 10 % laiton)
 
-| Couleur | Valeur | Rôle |
-|---|---|---|
-| Teal profond | `#134843` | Bandes, en-tête plein, pied de page, 1re carte |
-| Teal | `#25736c` | 2e carte, accent froid |
-| Brume | `#cfeae5` | Teinte claire de la famille teal (3e pilier) |
-| Menthe | `#ecf8f6` | Fond de page, texte sur fond teal |
-| Soleil | `#feeaa1` | Mise en avant (4e pilier, chiffre « −50 % », texte sur teal, survol de bouton) |
-| **Cuivre** | `#cf8348` | **Action uniquement** : boutons, focus, puces, tracé du plan |
-| Encre | `#0f2f2c` | Texte principal |
+Les noms des variables CSS sont restés ceux de l’ancienne palette, pour ne pas toucher au reste du code.
 
-Règles : le cuivre n'est **jamais** un aplat de carte ni un texte sur fond clair (2,8:1). Le texte menthe fait 5,16:1 sur teal et 9,49:1 sur teal profond ; le jaune 4,67:1 sur teal et 8,6:1 sur teal profond.
-Contraste teal / teal profond : 1,84:1 (c'était 1,45:1, trop proche). Si tu changes une valeur, change-la **partout** (HTML pour `theme-color`, `home.css`, `pages.css`, `rgba(19,72,67,…)`).
+| Couleur | Valeur | Variable | Rôle |
+|---|---|---|---|
+| Bleu nuit | `#172D4D` | `--teal-profond` | Bandes, en-tête plein, pied de page, 1re carte, `theme-color` |
+| Bleu secondaire | `#335A8C` | `--teal` | 2e carte, accent froid, étiquettes |
+| Bleu clair | `#DCE2EA` | `--brume` | 3e pilier |
+| Crème | `#F4F1EA` | `--menthe` | Fond de page, texte sur fond bleu |
+| Laiton clair | `#E6CF9F` | `--soleil` | Mise en avant (4e pilier, « −50 % »), bande Contact de l’accueil, texte sur bleu |
+| **Laiton** | `#B58A45` | `--cuivre` | **Action uniquement** : boutons, focus, puces, tracé du plan |
+| Encre | `#0F1F36` | `--encre` | Texte principal |
+| Filets | `#DDD6C8` | `--trait` | Traits fins |
+| Gris | `#4A586C` | `--mut` | Texte secondaire |
+
+Contrastes : encre/crème 14,7:1 ; crème/bleu nuit 12,3:1 ; crème/bleu secondaire 6,2:1 ; laiton clair/bleu nuit 9,1:1 ; encre/laiton (bouton) 5,3:1. Bleu nuit/bleu secondaire 1,96:1.
+Règles : le laiton n’est **jamais** un texte (2,8:1 sur crème, 4,4:1 sur bleu nuit). Sur la bande Contact (laiton clair), le bouton principal est bleu nuit.
+Répartition mesurée (photos exclues) : accueil 47 % crème, 44 % bleu, 9 % laiton ; pages intérieures environ 85 / 12 / 3. Si tu changes une valeur, change-la **partout** (HTML pour `theme-color`, `home.css`, `pages.css`, les `rgba(23,45,77,…)`).
 
 ## 4. Mouvement
 
@@ -133,7 +139,7 @@ Contraste teal / teal profond : 1,84:1 (c'était 1,45:1, trop proche). Si tu cha
 2. Playwright (Chromium) : captures à 1440 et 390 px, contraste calculé sur les textes, cibles tactiles ≥ 24 px,
    `scrollWidth <= innerWidth`, aucune erreur console.
 3. Fausses alertes connues : le texte « Tracé » (fondu transitoire) et les chiffres sur dégradé (fond non lisible par le script).
-4. Après modification : relancer `python3 outils/verifier_site.py generer .`, mettre à jour `CHANGELOG.md`, incrémenter les
+4. Après modification : relancer `verifier_site.py generer` sur une copie **sans le dossier .git** (`git archive HEAD | tar -x -C /tmp/export`), mettre à jour `CHANGELOG.md`, incrémenter les
    `?v=` des CSS/JS dans les 14 pages, puis zipper sous `siteBB_v4_XX.zip`.
 
 ## 9. Pour la prochaine conversation

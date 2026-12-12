@@ -171,3 +171,5 @@ footer{margin-top:calc(var(--r-band) * -1)}
 .chartfig .bar.hi{fill:var(--soleil);stroke:var(--teal-profond);stroke-width:2}
 .job li>ul{margin:.5em 0 .2em}
 .job li li{margin:.35em 0}
+/* ancre : le titre visé reste sous l’en-tête fixe */
+h2[id]{scroll-margin-top:7rem}
