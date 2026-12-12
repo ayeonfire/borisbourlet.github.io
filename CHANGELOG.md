@@ -1,5 +1,14 @@
 # Changelog siteBB
 
+## v4.20
+Revue avec les skills security-audit (Cloudflare), Modern Web Guidance (legacy-scan, enfin lancé en ligne), humanizer et ponytail. Mesuré dans Chromium sur les 14 pages, à 1440 et 390 px, en mode clair et sombre : aucun débordement, aucune erreur console ; seule la page Mentions légales change à l’écran.
+- Image de partage : og-boris-bourlet.jpg déplacée dans images/, où l’attendent les balises og:image et twitter:image de 9 pages. Avant, un lien partagé sur LinkedIn ou une messagerie s’affichait sans image.
+- Confidentialité : le signal Global Privacy Control (navigator.globalPrivacyControl) est traité comme « Ne pas me suivre » : pas de bandeau, aucun traceur. Phrase ajoutée dans les mentions légales.
+- CSS mort retiré (site.css) : trois blocs @media (prefers-color-scheme: dark) sans effet, car home.css impose le mode clair. Vérifié : captures identiques en clair et en sombre avant et après.
+- Non retenu après vérification : soulignement du menu (indicateur de page active, faux positif du scan), sibling-index() (pas encore disponible partout), changements de texte (humanizer ne relève aucun tic d’écriture IA à corriger), 21st-dev (composants React avec compte 21st.dev, hors sujet pour un site statique).
+- Versions du cache : site.css 11, site.js 9.
+- Fichiers modifiés : css/site.css, js/site.js, mentions-legales.html, les 14 pages HTML (versions), images/og-boris-bourlet.jpg (déplacé), CHANGELOG.md, outils/NOTES-DESIGN.md, outils/empreintes.json.
+
 ## v4.19
 - Bandeau de cookies en paysage sur téléphone (écran de moins de 520 px de haut) : texte et boutons sur une seule ligne, environ 17 % de la hauteur au lieu d’environ 40 %, le titre de l’accueil reste lisible. Aucun changement en portrait ni sur ordinateur.
 - En-tête collé après défilement : fond à 97 % d’opacité au lieu de 92 % (mobile et bureau, règle commune), les gros chiffres ne transparaissent plus derrière le menu.

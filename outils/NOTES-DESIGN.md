@@ -1,7 +1,7 @@
 # Notes de design – site de Boris Bourlet (siteBB)
 
 À donner à Claude au début de chaque nouvelle conversation, avec l'archive du site.
-Dernière mise à jour : 6 décembre 2026, site en **v4.19** (lot 9).
+Dernière mise à jour : 12 décembre 2026, site en **v4.20** (lot 10).
 
 > Ce fichier n'est pas dans l'archive du site (pour ne pas être publié par FTP). Garde-le à côté.
 
@@ -61,6 +61,14 @@ Contraste teal / teal profond : 1,84:1 (c'était 1,45:1, trop proche). Si tu cha
   de sites neufs ; plusieurs de ses règles **contredisent tes choix** et ne sont donc pas appliquées : pas de halo lumineux, pas
   d'apparition au défilement, pas de glissement de la barre du menu.
   Le site garde ses apparitions au défilement (`data-r`) et la barre de menu qui glisse (v4.10).
+
+## 5 bis. Skills ajoutés au lot 10
+
+- **security-audit** (Cloudflare) : revue côté client. Rien de grave. Risque résiduel connu : tout compte qui a accès au conteneur GTM peut ajouter des balises ; la CSP bloque les scripts écrits dans la page, mais pas ceux servis par googletagmanager.com. Garder le conteneur GTM avec un seul administrateur.
+- **Modern Web Guidance** : `legacy-scan` tourne maintenant (réseau disponible) : 3 résultats, dont 1 retenu (CSS sombre mort).
+- **humanizer** : à repasser sur tout nouveau texte (tirets, « pas X mais Y », triades, mots creux).
+- **ponytail** : plus petite modification qui règle le problème ; supprimer plutôt qu'ajouter.
+- **taste-skill** : mêmes réserves qu'au § 5. **21st-dev** : non utilisable (React + compte).
 
 ## 6. Historique des lots (détail dans `CHANGELOG.md`)
 
