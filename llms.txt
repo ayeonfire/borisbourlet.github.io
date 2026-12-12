@@ -9,12 +9,12 @@ Contrôles SQL des commandes (démarche qualité 2023–2024) : requêtes sur la
 Formations récentes : Power BI, initiation de 21 h (Partenaire Formation, 2026) ; conduite de projet et Lean Durable, avec le projet A3 (École CUBIK, anciennement POP, 2023).
 
 ## Pages
-- [Accueil](https://bourletboris.pages-perso.free.fr/)
-- [Compétences](https://bourletboris.pages-perso.free.fr/competences.html)
-- [Projets](https://bourletboris.pages-perso.free.fr/projets.html)
-- [Étude de cas ERP](https://bourletboris.pages-perso.free.fr/etude-de-cas-erp.html)
-- [Étude de cas éco-participation](https://bourletboris.pages-perso.free.fr/eco-participation-rep-ameublement.html)
-- [Actualités](https://bourletboris.pages-perso.free.fr/actualites.html)
-- [Parcours](https://bourletboris.pages-perso.free.fr/parcours.html)
-- [Contact](https://bourletboris.pages-perso.free.fr/contact.html)
-- [CV (PDF)](https://bourletboris.pages-perso.free.fr/download/CV%20Boris%20BOURLET.pdf)
+- [Accueil](https://bourletboris.pages-perso.free.fr/) : qui je suis, mon rôle chez AGEM, chiffres clés
+- [Compétences](https://bourletboris.pages-perso.free.fr/competences.html) : conception, paramétrage ERP, SQL, Power BI, Lean, outils
+- [Projets](https://bourletboris.pages-perso.free.fr/projets.html) : études de cas ERP et réalisations d’agencement sur mesure
+- [Étude de cas ERP](https://bourletboris.pages-perso.free.fr/etude-de-cas-erp.html) : règles métier, données produits, contrôles SQL des commandes, −50 % de non-conformités
+- [Étude de cas éco-participation](https://bourletboris.pages-perso.free.fr/eco-participation-rep-ameublement.html) : REP Ameublement et REP PMCB dans l’ERP, de 36 353 à 122 546 codes
+- [Actualités](https://bourletboris.pages-perso.free.fr/actualites.html) : nouveautés de l’offre AGEM et ma part dans chaque développement
+- [Parcours](https://bourletboris.pages-perso.free.fr/parcours.html) : expériences depuis 2001 et formations
+- [Contact](https://bourletboris.pages-perso.free.fr/contact.html) : écrire à Boris Bourlet
+- [CV (PDF)](https://bourletboris.pages-perso.free.fr/download/CV%20Boris%20BOURLET.pdf) : CV à télécharger

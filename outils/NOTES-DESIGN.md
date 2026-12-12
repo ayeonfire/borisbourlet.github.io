@@ -1,7 +1,7 @@
 # Notes de design – site de Boris Bourlet (siteBB)
 
 À donner à Claude au début de chaque nouvelle conversation, avec l'archive du site.
-Dernière mise à jour : 12 décembre 2026, site en **v4.21** (lot 11, nouvelle palette).
+Dernière mise à jour : 12 décembre 2026, site en **v4.22** (lot 12, audit claude-seo).
 
 > Ce fichier n'est pas dans l'archive du site (pour ne pas être publié par FTP). Garde-le à côté.
 
@@ -75,6 +75,12 @@ Répartition mesurée (photos exclues) : accueil 47 % crème, 44 % bleu, 9 % lai
 - **humanizer** : à repasser sur tout nouveau texte (tirets, « pas X mais Y », triades, mots creux).
 - **ponytail** : plus petite modification qui règle le problème ; supprimer plutôt qu'ajouter.
 - **taste-skill** : mêmes réserves qu'au § 5. **21st-dev** : non utilisable (React + compte).
+
+## 5 ter. Audit SEO (claude-seo, lot 12)
+
+- Lancer sur le site servi en local : `python3 -m http.server 8765`, puis `CLAUDE_SEO_LOCAL_TARGETS=127.0.0.1:8765 claude-seo run crawl_site.py http://127.0.0.1:8765/` (l’outil refuse les adresses locales sans cette variable). `page_checks.py --file page.html --base-url URL_EN_LIGNE` pour chaque page.
+- Faux positifs connus : `noindex` des mentions légales (voulu), `first-image-lazy-loaded` sur l’accueil et 3 projets (image sous la ligne de flottaison), `thin-content` sur Contact.
+- Liens vers l’accueil : toujours `./`, jamais `index.html`.
 
 ## 6. Historique des lots (détail dans `CHANGELOG.md`)
 
