@@ -11,7 +11,8 @@ Résultat avant corrections : 15 URL explorées, 0 lien cassé, 0 page orpheline
 - JSON-LD : `dateModified` et `image` sur les deux études de cas (Article), `dateModified` sur l’accueil (ProfilePage). Pas de `datePublished` : date de première mise en ligne inconnue, à confirmer par Boris.
 - llms.txt : une courte description pour chaque lien (9 sur 9).
 - Sitemap : pages modifiées datées du 2026-12-12. Versions du cache : site.css +1.
-- Laissé volontairement : `noindex` sur les mentions légales (voulu, hors sitemap) ; liens `http://` vers agem.fr, enp-agencement.com et menuiseriedelmas.com (HTTPS non vérifiable depuis l’espace de travail) ; pages projets courtes (127 à 235 mots : à enrichir avec des faits de Boris, rien d’inventé) ; ligne Content-Signal dans robots.txt (choix de Boris sur l’entraînement des IA).
+- Liens externes en HTTPS (adresses vérifiées par Boris) : AGEM → https://www.agem.fr/fr/ (Parcours et JSON-LD de l’accueil), ENP → https://www.enp-agencement.com/. Lien « Site de l’entreprise » de la menuiserie Delmas retiré : le site n’existe plus.
+- Laissé volontairement : `noindex` sur les mentions légales (voulu, hors sitemap) ; pages projets courtes (127 à 235 mots : à enrichir avec des faits de Boris, rien d’inventé) ; ligne Content-Signal dans robots.txt (choix de Boris sur l’entraînement des IA).
 - Vérifié : nouvel audit claude-seo sans les alertes corrigées ; captures des 14 pages identiques à la v4.21 à 1440 et 390 px ; contrastes et console sans erreur.
 
 ## v4.21
