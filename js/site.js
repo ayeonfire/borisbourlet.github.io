@@ -23,7 +23,7 @@ b.appendChild(el('p',{},'Mesure d’audience : j’aimerais compter les visites 
 var r=el('div',{'class':'row'});var a=el('button',{type:'button','class':'btn ghost'},'Accepter');var n=el('button',{type:'button','class':'btn ghost'},'Refuser');var l=el('a',{href:'mentions-legales.html'},'Détails');
 a.onclick=function(){set('yes');load();close(a);};n.onclick=function(){set('no');purge();close(n);};
 r.appendChild(a);r.appendChild(n);r.appendChild(l);b.appendChild(r);document.body.appendChild(b);if(t)origin(b,t);}
-var dnt=navigator.doNotTrack==='1'||window.doNotTrack==='1';var c=get();
+var dnt=navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true;var c=get();
 if(c==='yes'&&!dnt)load();else if(c===null&&!dnt)show();
 document.addEventListener('click',function(e){var t=e.target.closest('[data-consent]');if(t){e.preventDefault();show(t);}});})();
 

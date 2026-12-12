@@ -2,7 +2,9 @@
 
 > Technicien développement produit et paramétrage ERP chez AGEM (Cherré, 72). Ébéniste de formation, au bureau d'études puis en développement produit. Conception d'aménagements sur mesure, règles métier ERP, éco-participation, SQL, Power BI, Lean et conduite de projet.
 
-AGEM appartient au groupe CMAI, leader français de l'aménagement intérieur sur mesure et de la menuiserie intérieure : plus de 1 600 salariés, 12 sites de production dont quatre en France, 200 M€ de chiffre d'affaires (60 % France, 30 % Espagne, 10 % export vers une quinzaine de pays). AGEM : plus de 20 000 commandes par an, plus de 300 clients actifs (dont un réseau de 80 magasins franchisés), plus de 12 000 articles, plus de 4 000 matériaux.
+AGEM appartient au groupe CMAI, leader français de l'aménagement intérieur sur mesure et de la menuiserie intérieure : plus de 1 600 salariés, 12 sites de production dont quatre en France, 200 M€ de chiffre d'affaires (60 % France, 30 % Espagne, 10 % export vers une quinzaine de pays). AGEM : plus de 20 000 commandes par an, plus de 300 clients actifs (dont un réseau de 80 magasins franchisés), plus de 12 000 articles, plus de 4 000 matériaux.
+
+Contrôles SQL des commandes (démarche qualité 2023–2024) : requêtes sur la base HFSQL de l’ERP qui trouvent, avant l’envoi au client, les façades de plus de 22 mm, les portes coulissantes trop hautes, les oublis de charnière sans ressort ou de Tip-On, les prix à 0 € et les pièces à usiner à la main.
 
 Formations récentes : Power BI, initiation de 21 h (Partenaire Formation, 2026) ; conduite de projet et Lean Durable, avec le projet A3 (École CUBIK, anciennement POP, 2023).
 

@@ -1,5 +1,29 @@
 # Changelog siteBB
 
+## v4.21
+Nouvelle palette 60/30/10, choisie par Boris : crème #F4F1EA (fonds, 60 %), bleu nuit #172D4D (en-tête, bandes, pied de page, texte, 30 %), laiton #B58A45 (boutons, puces, tracés, 10 %).
+- Correspondance des rôles : teal profond → #172D4D ; teal → #335A8C (1,96:1 contre le bleu nuit, plus distinct que l’ancien 1,84:1) ; menthe → #F4F1EA ; brume → #DCE2EA ; soleil → #E6CF9F (laiton clair) ; cuivre → #B58A45 ; encre → #0F1F36 ; filets → #DDD6C8 ; gris → #4A586C ; ombres et voiles photo teintés bleu nuit.
+- Accueil : bande Contact en laiton clair, texte et bouton principal en bleu nuit (un bouton laiton sur laiton clair se distinguerait mal).
+- Contrastes : encre/crème 14,7:1 ; crème/bleu nuit 12,3:1 ; encre/laiton (bouton) 5,3:1 ; laiton clair/bleu nuit 9,1:1. Le laiton n’est jamais un texte sur fond clair (2,8:1) ni sur bleu nuit (4,4:1).
+- Répartition mesurée sur les captures (photos exclues) : accueil 47 % crème, 44 % bleu, 9 % laiton ; pages intérieures environ 85 % crème, 12 % bleu, 3 % laiton.
+- Noms de variables CSS conservés (--teal-profond, --menthe, --cuivre…) pour ne pas toucher au reste du code.
+- Étude de cas ERP : nouvelle section « Contrôles des commandes par requêtes SQL » (ancre #controles-sql), rédigée en phrases courtes (ASD-STE100) à partir du profil LinkedIn : façades de plus de 22 mm, portes coulissantes trop hautes, charnière sans ressort et Tip-On, prix à 0 €, pièces particulières repérées dès l’optimisation. Une ligne ajoutée aux résultats.
+- Projets : la démarche qualité cite les requêtes SQL, avec un lien vers la section.
+- llms.txt : paragraphe sur les contrôles SQL.
+- Nombres : espace insécable comme séparateur de milliers partout dans le texte des pages et dans llms.txt (20 000, 12 000, 4 000, 1 600, 100 000). Le chiffre « 20 000+ commandes par an » est conservé (LinkedIn en dit 22 000 dans une rubrique : Boris retient 20 000).
+- Ancres : h2[id] avec scroll-margin-top de 7 rem, le titre visé n’est plus caché sous l’en-tête fixe (vérifié à 1440 et 390 px).
+- Sitemap : accueil, compétences, projets, parcours et étude de cas ERP datés du 2026-12-12.
+- Versions du cache : home.css, motion.css +1 ; pages.css +2.
+
+## v4.20
+Revue avec les skills security-audit (Cloudflare), Modern Web Guidance (legacy-scan, enfin lancé en ligne), humanizer et ponytail. Mesuré dans Chromium sur les 14 pages, à 1440 et 390 px, en mode clair et sombre : aucun débordement, aucune erreur console ; seule la page Mentions légales change à l’écran.
+- Image de partage : og-boris-bourlet.jpg déplacée dans images/, où l’attendent les balises og:image et twitter:image de 9 pages. Avant, un lien partagé sur LinkedIn ou une messagerie s’affichait sans image.
+- Confidentialité : le signal Global Privacy Control (navigator.globalPrivacyControl) est traité comme « Ne pas me suivre » : pas de bandeau, aucun traceur. Phrase ajoutée dans les mentions légales.
+- CSS mort retiré (site.css) : trois blocs @media (prefers-color-scheme: dark) sans effet, car home.css impose le mode clair. Vérifié : captures identiques en clair et en sombre avant et après.
+- Non retenu après vérification : soulignement du menu (indicateur de page active, faux positif du scan), sibling-index() (pas encore disponible partout), changements de texte (humanizer ne relève aucun tic d’écriture IA à corriger), 21st-dev (composants React avec compte 21st.dev, hors sujet pour un site statique).
+- Versions du cache : site.css 11, site.js 9.
+- Fichiers modifiés : css/site.css, js/site.js, mentions-legales.html, les 14 pages HTML (versions), images/og-boris-bourlet.jpg (déplacé), CHANGELOG.md, outils/NOTES-DESIGN.md, outils/empreintes.json.
+
 ## v4.19
 - Bandeau de cookies en paysage sur téléphone (écran de moins de 520 px de haut) : texte et boutons sur une seule ligne, environ 17 % de la hauteur au lieu d’environ 40 %, le titre de l’accueil reste lisible. Aucun changement en portrait ni sur ordinateur.
 - En-tête collé après défilement : fond à 97 % d’opacité au lieu de 92 % (mobile et bureau, règle commune), les gros chiffres ne transparaissent plus derrière le menu.
