@@ -1,5 +1,14 @@
 # Changelog siteBB
 
+## Proposition 60/30/10 (branche proposition-60-30-10, non publiée)
+Palette demandée par Boris : crème #F4F1EA (fonds, 60 %), bleu nuit #172D4D (en-tête, bandes, pied de page, texte, 30 %), laiton #B58A45 (boutons, puces, tracés, 10 %).
+- Correspondance des rôles : teal profond → #172D4D ; teal → #335A8C (1,96:1 contre le bleu nuit, plus distinct que l’ancien 1,84:1) ; menthe → #F4F1EA ; brume → #DCE2EA ; soleil → #E6CF9F (laiton clair) ; cuivre → #B58A45 ; encre → #0F1F36 ; filets → #DDD6C8 ; gris → #4A586C ; ombres et voiles photo teintés bleu nuit.
+- Accueil : bande Contact en laiton clair, texte et bouton principal en bleu nuit (un bouton laiton sur laiton clair se distinguerait mal).
+- Contrastes : encre/crème 14,7:1 ; crème/bleu nuit 12,3:1 ; encre/laiton (bouton) 5,3:1 ; laiton clair/bleu nuit 9,1:1. Le laiton n’est jamais un texte sur fond clair (2,8:1) ni sur bleu nuit (4,4:1).
+- Répartition mesurée sur les captures (photos exclues) : accueil 47 % crème, 44 % bleu, 9 % laiton ; pages intérieures environ 85 % crème, 12 % bleu, 3 % laiton.
+- Noms de variables CSS conservés (--teal-profond, --menthe, --cuivre…) pour ne pas toucher au reste du code.
+- Versions du cache : home.css, pages.css et motion.css +1.
+
 ## v4.20
 Revue avec les skills security-audit (Cloudflare), Modern Web Guidance (legacy-scan, enfin lancé en ligne), humanizer et ponytail. Mesuré dans Chromium sur les 14 pages, à 1440 et 390 px, en mode clair et sombre : aucun débordement, aucune erreur console ; seule la page Mentions légales change à l’écran.
 - Image de partage : og-boris-bourlet.jpg déplacée dans images/, où l’attendent les balises og:image et twitter:image de 9 pages. Avant, un lien partagé sur LinkedIn ou une messagerie s’affichait sans image.

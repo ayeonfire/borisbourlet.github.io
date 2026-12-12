@@ -31,7 +31,7 @@
 
 /* réussite : une impulsion */
 .m-pulse{animation:m-pulse .6s var(--e-out)}
-@keyframes m-pulse{0%{box-shadow:0 0 0 0 rgba(254,234,161,.75)}45%{transform:scale(1.04)}100%{box-shadow:0 0 0 14px rgba(254,234,161,0);transform:none}}
+@keyframes m-pulse{0%{box-shadow:0 0 0 0 rgba(230,207,159,.75)}45%{transform:scale(1.04)}100%{box-shadow:0 0 0 14px rgba(230,207,159,0);transform:none}}
 
 /* plan du hero : l'ancien nom d'étape et le nouveau se mêlent */
 .step-name{position:relative;display:inline-block}
