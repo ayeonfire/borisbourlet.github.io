@@ -1,5 +1,20 @@
 # Changelog siteBB
 
+## v4.22
+Audit avec claude-seo (AgriciDaniel, v2.7.1) : robot d’exploration, page_checks sur les 14 pages, content_quality, agentic_check, contrôle du JSON-LD. Site servi en local : l’espace de travail ne joint pas Free, et la version en ligne n’est pas encore la v4.21.
+Résultat avant corrections : 15 URL explorées, 0 lien cassé, 0 page orpheline, 1 H1 par page ; qualité du contenu 81 à 96/100, aucun remplissage ni tic d’écriture IA ; agents IA : 5 tests réussis sur 5, aucun échec.
+- Liens internes vers l’accueil : `index.html` remplacé par `./` (URL canonique). Le robot ne voit plus deux pages d’accueil (titre, description et H1 en double).
+- Ordre des titres : H2 masqué (classe `.vh`) avant les cartes H3 d’Actualités et de Projets ; les lecteurs d’écran ne sautent plus de H1 à H3.
+- Éco-participation : description raccourcie à 154 caractères (196 avant, tronquée dans Google).
+- Mentions légales : image de partage (og:image) ajoutée.
+- Chargement des images : `loading="lazy"` retiré de la première image de Compétences et Projets (visible dès l’ouverture, à 1440 et 390 px) et des projets Bateau de croisière et Bibliothèque cintrée (au bord de l’écran). Gardé sur l’accueil et les trois autres projets : la première image y est sous la ligne de flottaison (vérifié dans Chromium), l’alerte de l’outil est un faux positif.
+- JSON-LD : `dateModified` et `image` sur les deux études de cas (Article), `dateModified` sur l’accueil (ProfilePage). Pas de `datePublished` : date de première mise en ligne inconnue, à confirmer par Boris.
+- llms.txt : une courte description pour chaque lien (9 sur 9).
+- Sitemap : pages modifiées datées du 2026-12-12. Versions du cache : site.css +1.
+- Liens externes en HTTPS (adresses vérifiées par Boris) : AGEM → https://www.agem.fr/fr/ (Parcours et JSON-LD de l’accueil), ENP → https://www.enp-agencement.com/. Lien « Site de l’entreprise » de la menuiserie Delmas retiré : le site n’existe plus.
+- Laissé volontairement : `noindex` sur les mentions légales (voulu, hors sitemap) ; pages projets courtes (127 à 235 mots : à enrichir avec des faits de Boris, rien d’inventé) ; ligne Content-Signal dans robots.txt (choix de Boris sur l’entraînement des IA).
+- Vérifié : nouvel audit claude-seo sans les alertes corrigées ; captures des 14 pages identiques à la v4.21 à 1440 et 390 px ; contrastes et console sans erreur.
+
 ## v4.21
 Nouvelle palette 60/30/10, choisie par Boris : crème #F4F1EA (fonds, 60 %), bleu nuit #172D4D (en-tête, bandes, pied de page, texte, 30 %), laiton #B58A45 (boutons, puces, tracés, 10 %).
 - Correspondance des rôles : teal profond → #172D4D ; teal → #335A8C (1,96:1 contre le bleu nuit, plus distinct que l’ancien 1,84:1) ; menthe → #F4F1EA ; brume → #DCE2EA ; soleil → #E6CF9F (laiton clair) ; cuivre → #B58A45 ; encre → #0F1F36 ; filets → #DDD6C8 ; gris → #4A586C ; ombres et voiles photo teintés bleu nuit.

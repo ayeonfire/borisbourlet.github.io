@@ -49,3 +49,4 @@ button.btn{font:inherit;font-weight:600;cursor:pointer}.linkbtn{background:none;
 @media print{.cookie{display:none}}
 
 a[target="_blank"]:not(.btn)::after{content:"\2197";content:"\2197" / "(nouvel onglet)";display:inline-block;margin-left:.2em;font-size:.8em;text-decoration:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
