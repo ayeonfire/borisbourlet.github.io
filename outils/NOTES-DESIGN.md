@@ -1,9 +1,9 @@
 # Notes de design – site de Boris Bourlet (siteBB)
 
 À donner à Claude au début de chaque nouvelle conversation, avec l'archive du site.
-Dernière mise à jour : 12 décembre 2026, site en **v4.22** (lot 12, audit claude-seo).
+Dernière mise à jour : 15 décembre 2026, site en **v4.23** (cookies : Consent Mode v2, refus en cours de visite).
 
-> Ce fichier n'est pas dans l'archive du site (pour ne pas être publié par FTP). Garde-le à côté.
+> Le dossier `outils/` (ce fichier, `verifier_site.py`, `empreintes.json`) est dans l'archive et publié sur le serveur avec le reste du site, par choix de Boris. Il ne contient aucun mot de passe ni donnée personnelle : n'y en mets jamais.
 
 ## 1. Le site en deux lignes
 
@@ -23,7 +23,7 @@ Audience, objectif précis et ton : **à compléter par toi** (je ne les ai pas 
 | Indice de défilement du menu mobile | Fondu à gauche et à droite + page courante ramenée à l'écran + une invitation par session |
 | CSS mort | Retiré en v4.12 (`.hero`, `.banner`, `.feature`, `.about`, etc.) |
 | Contenu et chiffres | Jamais modifiés sans demande (ce sont des faits) |
-| Redirections | 38 fichiers .html (anciennes adresses : bar01, corian03, blog2011…) renvoient par meta refresh vers les 13 pages actuelles. Ne pas les supprimer sans avoir vérifié, dans Google Analytics, que ces adresses n’ont reçu aucune visite depuis plusieurs mois |
+| Anciennes adresses | Les 38 pages de redirection (bar01, corian03, blog2011…) ont été supprimées en v4.23 : le site repart propre, avec ses 14 pages seulement. Les anciennes adresses renvoient une erreur 404. Ne pas recréer de pages de redirection |
 | Bandeau cookies, paysage téléphone | Compact sur une ligne sous 520 px de haut (home.css). En-tête collé : fond à 97 % |
 | Mobile | Tout :hover vit dans @media (hover:hover) and (pointer:fine) ; tout élément cliquable a un retour :active. À tester sur un vrai téléphone : survol collant, zones sûres en paysage, clavier |
 | CV | Source = le PowerPoint de Boris (garder le fichier à côté du site). Adresse affichée : http://bourletboris.free.fr/ (choix de Boris). Le PDF du site est exporté de ce PowerPoint |
@@ -104,7 +104,7 @@ Répartition mesurée (photos exclues) : accueil 47 % crème, 44 % bleu, 9 % lai
 
 ## 7 ter. Hauteurs fixes (exigence de Boris : « absolument identiques »)
 
-- Bandeau bois des 13 pages réelles sauf l'accueil (les 38 autres `.html` sont des redirections sans CSS vers ces pages) : `--ph-h` = 27,5 rem, soit 440 px (≤ 760 px : 25 rem = 400 px), défini dans `css/pages.css`. Ne jamais
+- Bandeau bois des 13 pages hors accueil : `--ph-h` = 27,5 rem, soit 440 px (≤ 760 px : 25 rem = 400 px), défini dans `css/pages.css`. Ne jamais
   remettre de hauteur dépendant du titre.
 - Bandeaux de cartes projets, photo ou texte : `--band-h` = 16 rem (256 px) (cartes de `projets.html`, `.pcard .ph` et carte vedette de l'accueil).
 - Toute nouvelle page ou carte doit réutiliser ces deux variables, puis être mesurée aux largeurs 320, 390, 820, 1024, 1440 et 1920.
@@ -137,7 +137,7 @@ Répartition mesurée (photos exclues) : accueil 47 % crème, 44 % bleu, 9 % lai
   `picture>source{display:none}` sont obligatoires (sinon les `<source>` occupent des cases de grille).
 - Bords : `.wrap.narrow` fait 1180 px comme l'en-tête et ses enfants 800 px, donc tout part du bord gauche du logo.
 - Cookies : Google Analytics (via Google Tag Manager) exige le consentement ; le bandeau actuel charge GTM seulement après « Accepter »,
-  met « Refuser » au même niveau, purge les cookies `_ga`, respecte « Do Not Track » et redemande tous les 6 mois. À conserver.
+  met « Refuser » au même niveau, purge les cookies `_ga`, respecte « Do Not Track » et GPC, redemande tous les 6 mois, envoie le Consent Mode v2 (publicité refusée) et recharge la page si l’accord est retiré en cours de visite. À conserver.
 
 ## 8. Méthode de vérification (à refaire après chaque lot)
 
