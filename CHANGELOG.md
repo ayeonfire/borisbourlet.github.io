@@ -1,5 +1,16 @@
 # Changelog siteBB
 
+## v4.23
+Vérification cookies et RGPD sur le site en ligne (navigateur vierge) : aucun cookie ni requête vers Google avant le choix, bandeau affiché, « Accepter » charge GTM-T88DM7QF puis GA4 (G-5CWVTCFDSB) et dépose _ga, « Refuser » efface _ga. Pas de bandeau quand le navigateur envoie Do Not Track ou GPC (cas de certaines fenêtres privées) : comportement voulu.
+- Refus en cours de visite : si GTM était déjà chargé (accord donné puis retiré sur la même page), l’état de consentement passe à « refusé » et la page se recharge. Avant, le script Google restait actif jusqu’à la page suivante.
+- Consent Mode v2 : au chargement de GTM (donc seulement après « Accepter »), état par défaut envoyé à Google : mesure d’audience accordée, publicité refusée (ad_storage, ad_user_data, ad_personalization). Avant, ces paramètres n’étaient pas transmis (« non définis »).
+- Vérifié dans Chromium avec un faux GTM : 0 requête Google avant le choix, 1 après « Accepter », rechargement sans GTM ni cookie après « Refuser », choix gardé sur les autres pages.
+- Supprimé : images/slider.jpg (aucune page ne l’utilise ; déjà supprimé en v4.x, revenu dans l’archive).
+- Site remis à plat, choix de Boris : les 38 pages de redirection des anciennes adresses (about, bar01…, blog2011…, corian…, experiences_pro, formations, realisations…) sont supprimées. Le site ne compte plus que ses 14 pages. Aucun lien interne, ni le sitemap, ni llms.txt ne pointaient vers elles (vérifié) ; aucun lien interne cassé ; aucune image orpheline.
+- Dossier outils/ : désormais publié sur le serveur avec le site (choix de Boris) ; NOTES-DESIGN.md mis à jour.
+- Versions du cache : site.js 10.
+- Fichiers modifiés : js/site.js, les 14 pages HTML (version du cache), CHANGELOG.md, outils/NOTES-DESIGN.md, outils/empreintes.json. Supprimés : images/slider.jpg et les 38 pages de redirection.
+
 ## v4.22
 Audit avec claude-seo (AgriciDaniel, v2.7.1) : robot d’exploration, page_checks sur les 14 pages, content_quality, agentic_check, contrôle du JSON-LD. Site servi en local : l’espace de travail ne joint pas Free, et la version en ligne n’est pas encore la v4.21.
 Résultat avant corrections : 15 URL explorées, 0 lien cassé, 0 page orpheline, 1 H1 par page ; qualité du contenu 81 à 96/100, aucun remplissage ni tic d’écriture IA ; agents IA : 5 tests réussis sur 5, aucun échec.

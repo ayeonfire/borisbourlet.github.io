@@ -12,7 +12,8 @@ cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat')===f);
 (function(){var K='consent-stats-v1',TTL=15552000000,GTM='GTM-T88DM7QF';
 function get(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&Date.now()-v.t<TTL)return v.c;}catch(e){}return null;}
 function set(c){try{localStorage.setItem(K,JSON.stringify({c:c,t:Date.now()}));}catch(e){}}
-function load(){if(window.__gtm)return;window.__gtm=1;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.referrerPolicy='strict-origin-when-cross-origin';s.src='https://www.googletagmanager.com/gtm.js?id='+GTM;document.head.appendChild(s);}
+function gtag(){window.dataLayer.push(arguments);}
+function load(){if(window.__gtm)return;window.__gtm=1;window.dataLayer=window.dataLayer||[];gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.referrerPolicy='strict-origin-when-cross-origin';s.src='https://www.googletagmanager.com/gtm.js?id='+GTM;document.head.appendChild(s);}
 function purge(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n.indexOf('_gat')===0){['',location.hostname,'.'+location.hostname,'.free.fr'].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');});}});}
 function closeNow(){var b=document.getElementById('cookie');if(b)b.remove();}
 function origin(b,t){var r=b.getBoundingClientRect(),q=t.getBoundingClientRect();b.style.setProperty('--ox',(q.left+q.width/2-r.left)+'px');b.style.setProperty('--oy',(q.top+q.height/2-r.top)+'px');}
@@ -21,7 +22,7 @@ function el(t,a,x){var e=document.createElement(t);for(var k in a)e.setAttribute
 function show(t){closeNow();var b=el('div',{id:'cookie','class':'cookie',role:'region','aria-label':'Cookies'});
 b.appendChild(el('p',{},'Mesure d’audience : j’aimerais compter les visites avec Google Tag Manager et Google Analytics. Rien n’est envoyé à Google sans votre accord.'));
 var r=el('div',{'class':'row'});var a=el('button',{type:'button','class':'btn ghost'},'Accepter');var n=el('button',{type:'button','class':'btn ghost'},'Refuser');var l=el('a',{href:'mentions-legales.html'},'Détails');
-a.onclick=function(){set('yes');load();close(a);};n.onclick=function(){set('no');purge();close(n);};
+a.onclick=function(){set('yes');load();close(a);};n.onclick=function(){set('no');purge();if(window.__gtm){gtag('consent','update',{analytics_storage:'denied'});location.reload();return;}close(n);};
 r.appendChild(a);r.appendChild(n);r.appendChild(l);b.appendChild(r);document.body.appendChild(b);if(t)origin(b,t);}
 var dnt=navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true;var c=get();
 if(c==='yes'&&!dnt)load();else if(c===null&&!dnt)show();
